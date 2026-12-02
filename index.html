@@ -381,7 +381,7 @@
       scene.fog = new THREE.FogExp2(0x040d1d, 0.036);
 
       const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 140);
-      camera.position.set(0, 4.1, 11.2);
+      camera.position.set(0, 4.3, 12.8);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -395,7 +395,7 @@
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
       controls.enablePan = false;
-      controls.target.set(0, 2.55, 0);
+      controls.target.set(0, 2.85, 0);
       controls.minDistance = 3.8;
       controls.maxDistance = 20.0;
       controls.maxPolarAngle = Math.PI * 0.49; // 防止钻入地面以下
@@ -508,6 +508,37 @@
       groundDisc.rotation.x = -Math.PI / 2;
       groundDisc.position.y = -0.02;
       scene.add(groundDisc);
+
+      // 树底接触阴影 + 3个精致3D圣诞礼盒（增强树底稳稳扎根地面的立体感）
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(1.45, 32),
+        new THREE.MeshBasicMaterial({ color: 0x020712, transparent: true, opacity: 0.55 })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.y = -0.005;
+      scene.add(shadowDisc);
+
+      function addGiftBox(x, z, size, boxHex, ribbonHex, rotY) {
+        const g = new THREE.Group();
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(size, size * 0.82, size),
+          new THREE.MeshStandardMaterial({ color: boxHex, roughness: 0.45, metalness: 0.15 })
+        );
+        box.position.y = size * 0.41;
+        g.add(box);
+        const rMat = new THREE.MeshStandardMaterial({ color: ribbonHex, metalness: 0.7, roughness: 0.22 });
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(size * 1.03, size * 0.85, size * 0.18), rMat);
+        r1.position.y = size * 0.41;
+        const r2 = new THREE.Mesh(new THREE.BoxGeometry(size * 0.18, size * 0.85, size * 1.03), rMat);
+        r2.position.y = size * 0.41;
+        g.add(r1, r2);
+        g.position.set(x, 0, z);
+        g.rotation.y = rotY;
+        scene.add(g);
+      }
+      addGiftBox(-0.62, 0.48, 0.42, 0xd62849, 0xffd166, 0.35);
+      addGiftBox(0.56, 0.42, 0.36, 0x1d7a64, 0xffe4a0, -0.45);
+      addGiftBox(-0.22, -0.64, 0.46, 0x2a5298, 0xff8fab, 0.8);
 
       // === 5. 生成 28,000 颗真实分层松枝 3D 点云 + 48 颗 3D 金属彩球 ===
       let treePoints = null;
@@ -1309,13 +1340,13 @@
         if (kissActive > 0.72) {
           const ki = (kissActive - 0.72) / 0.28;
           bigKissHeart.visible = true;
-          bigKissHeart.position.set(0, 1.92 + Math.sin(t * 6) * 0.05, orbitR);
+          bigKissHeart.position.set(0, 2.34 + Math.sin(t * 6) * 0.05, orbitR);
           bigKissHeart.rotation.y = t * 2.2;
           const beat = (1 + Math.sin(t * 12) * 0.16) * ki;
-          bigKissHeart.scale.setScalar(0.046 * beat);
+          bigKissHeart.scale.setScalar(0.044 * beat);
 
           // 把 3D 位置投影到屏幕坐标显示 mua~ ♥
-          const labelPos = new THREE.Vector3(0, 2.38, orbitR);
+          const labelPos = new THREE.Vector3(0, 2.78, orbitR);
           labelPos.project(camera);
           if (labelPos.z < 1) {
             const sx = (labelPos.x * 0.5 + 0.5) * window.innerWidth;
@@ -1408,8 +1439,8 @@
       });
 
       document.getElementById('resetCamBtn').addEventListener('click', () => {
-        camera.position.set(0, 4.1, 11.2);
-        controls.target.set(0, 2.55, 0);
+        camera.position.set(0, 4.3, 12.8);
+        controls.target.set(0, 2.85, 0);
         controls.autoRotate = true;
       });
 
