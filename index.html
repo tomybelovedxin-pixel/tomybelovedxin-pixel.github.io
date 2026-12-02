@@ -1185,7 +1185,7 @@
         capeBody.rotation.y = Math.PI; // 开口朝前 (+Z)
         capeGroup.add(capeBody);
 
-        // 斗篷底部发光暖金镶边
+        // 斗篷底部发光暖金镶边（精准贴合开口钟形斗篷底边）
         const trimMat = new THREE.MeshStandardMaterial({
           color: 0xffe49e,
           emissive: 0xffc857,
@@ -1194,11 +1194,11 @@
           metalness: 0.5
         });
         const capeTrim = new THREE.Mesh(
-          new THREE.TorusGeometry(0.42, 0.018, 8, 32, Math.PI * 1.56),
+          new THREE.TorusGeometry(0.415, 0.016, 8, 32, Math.PI * 1.56),
           trimMat
         );
         capeTrim.rotation.x = Math.PI / 2;
-        capeTrim.rotation.z = Math.PI * 0.72;
+        capeTrim.rotation.z = -Math.PI * 0.28;
         capeTrim.position.y = -0.60;
         capeGroup.add(capeTrim);
 
