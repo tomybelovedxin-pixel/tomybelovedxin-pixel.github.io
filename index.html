@@ -921,147 +921,153 @@
       const snowPoints = new THREE.Points(snowGeo, snowMat);
       scene.add(snowPoints);
 
-      // === 9. 黏土人/盲盒潮玩级 3D 立体双男主手办（高清手绘表情贴图 + 圆润软萌立体建模） ===
+      // === 9. 黏土人/光遇级 3D 立体双男主手办（精准球面黄金比例高清五官 + 轻盈帅气短发 + 发光星翼斗篷） ===
       function makeFaceTexture(mode, isHexin) {
         const c = document.createElement('canvas');
         c.width = 512;
         c.height = 512;
         const g = c.getContext('2d');
 
-        // 温润白皙底色 + 柔和立体腮红底妆
-        g.fillStyle = '#ffe5d2';
+        // 细腻白皙暖调肤色
+        g.fillStyle = '#ffe8d6';
         g.fillRect(0, 0, 512, 512);
 
-        // 脸部中心对应球面正面 (+Z, u=0.5, v=0.5 -> x=256, y=256)
+        // Equirectangular 球面正面中心 (u=0.5, v=0.5 -> 256, 256)，1度≈1.42px
         const cx = 256;
-        const cy = 268;
+        const cy = 262;
 
-        // 粉嫩渐变腮红
-        const blushStrength = mode === 'kiss' ? 0.62 : (mode === 'happy' ? 0.44 : 0.34);
-        [-68, 68].forEach((dx) => {
-          const grad = g.createRadialGradient(cx + dx, cy + 36, 4, cx + dx, cy + 36, 42);
-          grad.addColorStop(0, `rgba(255, 118, 152, ${blushStrength})`);
-          grad.addColorStop(1, 'rgba(255, 118, 152, 0)');
+        // 苹果肌粉嫩腮红（精准落在眼下 ±36px）
+        const blushStrength = mode === 'kiss' ? 0.68 : (mode === 'happy' ? 0.46 : 0.34);
+        [-36, 36].forEach((dx) => {
+          const grad = g.createRadialGradient(cx + dx, cy + 16, 2, cx + dx, cy + 16, 20);
+          grad.addColorStop(0, `rgba(255, 112, 148, ${blushStrength})`);
+          grad.addColorStop(1, 'rgba(255, 112, 148, 0)');
           g.fillStyle = grad;
           g.beginPath();
-          g.arc(cx + dx, cy + 36, 42, 0, Math.PI * 2);
+          g.arc(cx + dx, cy + 16, 20, 0, Math.PI * 2);
           g.fill();
         });
 
         // 害羞小斜线（亲亲时）
         if (mode === 'kiss') {
-          g.strokeStyle = 'rgba(255, 95, 138, 0.55)';
-          g.lineWidth = 3.2;
+          g.strokeStyle = 'rgba(255, 92, 136, 0.65)';
+          g.lineWidth = 2.0;
           g.lineCap = 'round';
-          [-78, -66, -54, 54, 66, 78].forEach((dx) => {
+          [-42, -36, -30, 30, 36, 42].forEach((dx) => {
             g.beginPath();
-            g.moveTo(cx + dx - 4, cy + 44);
-            g.lineTo(cx + dx + 4, cy + 30);
+            g.moveTo(cx + dx - 2.5, cy + 20);
+            g.lineTo(cx + dx + 2.5, cy + 12);
             g.stroke();
           });
         }
 
-        // 温柔眉毛
-        g.strokeStyle = isHexin ? '#2d2336' : '#4a322c';
-        g.lineWidth = 6.5;
+        // 利落温柔少年眉（精准 ±24px）
+        g.strokeStyle = isHexin ? '#261e30' : '#4a3028';
+        g.lineWidth = 3.8;
         g.lineCap = 'round';
         [-1, 1].forEach((side) => {
           g.beginPath();
-          const ex = cx + side * 48;
-          g.moveTo(ex - side * 20, cy - 42);
-          g.quadraticCurveTo(ex, cy - 52, ex + side * 22, cy - 40);
+          const ex = cx + side * 24;
+          g.moveTo(ex - side * 11, cy - 22);
+          g.quadraticCurveTo(ex, cy - 27, ex + side * 12, cy - 21);
           g.stroke();
         });
 
-        // 眼睛（normal: 晶莹二次元大眼 / happy: 开心弯月牙 / kiss: 温柔闭眼长睫毛）
+        // 精致萌系少年眼（精准 ±24px，带渐变虹膜、双眼皮、睫毛与星光双高光）
         [-1, 1].forEach((side) => {
-          const ex = cx + side * 48;
-          const ey = cy - 4;
+          const ex = cx + side * 24;
+          const ey = cy - 2;
 
           if (mode === 'kiss') {
-            g.strokeStyle = '#261b2e';
-            g.lineWidth = 7;
+            // 害羞温柔闭眼弯弧
+            g.strokeStyle = '#24192b';
+            g.lineWidth = 4.2;
             g.beginPath();
-            g.arc(ex, ey - 4, 22, Math.PI * 0.14, Math.PI * 0.86);
+            g.arc(ex, ey - 3, 12, Math.PI * 0.14, Math.PI * 0.86);
             g.stroke();
-            // 柔和睫毛尾
-            g.lineWidth = 4.5;
+            g.lineWidth = 2.6;
             g.beginPath();
-            g.moveTo(ex + side * 20, ey + 6);
-            g.lineTo(ex + side * 28, ey + 2);
+            g.moveTo(ex + side * 11, ey + 3);
+            g.lineTo(ex + side * 15, ey + 0.5);
             g.stroke();
           } else if (mode === 'happy') {
-            g.strokeStyle = '#261b2e';
-            g.lineWidth = 7.5;
+            // 开心笑成弯月牙眼
+            g.strokeStyle = '#24192b';
+            g.lineWidth = 4.5;
             g.beginPath();
-            g.arc(ex, ey + 10, 22, Math.PI * 1.14, Math.PI * 1.86);
+            g.arc(ex, ey + 6, 12, Math.PI * 1.14, Math.PI * 1.86);
             g.stroke();
           } else {
-            // 晶莹渐变虹膜
-            const eyeGrad = g.createLinearGradient(ex, ey - 24, ex, ey + 24);
-            eyeGrad.addColorStop(0, isHexin ? '#1c243b' : '#3d2622');
-            eyeGrad.addColorStop(0.65, isHexin ? '#344c80' : '#6e4538');
-            eyeGrad.addColorStop(1, isHexin ? '#6895d6' : '#b87d63');
+            // 眼白底
+            g.fillStyle = '#ffffff';
+            g.beginPath();
+            g.ellipse(ex, ey, 12.5, 14.5, 0, 0, Math.PI * 2);
+            g.fill();
+
+            // 宝石渐变虹膜（何昕深海星空蓝 / 你暖琥珀茶棕）
+            const eyeGrad = g.createLinearGradient(ex, ey - 13, ex, ey + 13);
+            eyeGrad.addColorStop(0, isHexin ? '#16213e' : '#3a221c');
+            eyeGrad.addColorStop(0.55, isHexin ? '#2d5aa0' : '#7a4836');
+            eyeGrad.addColorStop(1, isHexin ? '#7cc6ff' : '#e09f70');
             g.fillStyle = eyeGrad;
             g.beginPath();
-            g.ellipse(ex, ey, 21, 25, 0, 0, Math.PI * 2);
+            g.ellipse(ex, ey + 0.5, 10.5, 12.5, 0, 0, Math.PI * 2);
             g.fill();
 
             // 瞳孔
-            g.fillStyle = '#15121f';
+            g.fillStyle = '#13101d';
             g.beginPath();
-            g.ellipse(ex, ey - 2, 10.5, 13, 0, 0, Math.PI * 2);
+            g.ellipse(ex, ey - 0.5, 5.4, 6.8, 0, 0, Math.PI * 2);
             g.fill();
 
-            // 上眼线
-            g.strokeStyle = '#1a1321';
-            g.lineWidth = 6.5;
+            // 精致上眼线 + 眼尾睫毛
+            g.strokeStyle = '#1a1222';
+            g.lineWidth = 4.2;
             g.beginPath();
-            g.arc(ex, ey + 2, 23, Math.PI * 1.12, Math.PI * 1.88);
+            g.arc(ex, ey + 1.5, 13.2, Math.PI * 1.12, Math.PI * 1.88);
             g.stroke();
 
-            // 双高光星点（萌系灵气核心！）
+            // 灵动星光双高光
             g.fillStyle = '#ffffff';
             g.beginPath();
-            g.arc(ex - 7, ey - 10, 6.8, 0, Math.PI * 2);
-            g.arc(ex + 8, ey + 9, 3.6, 0, Math.PI * 2);
+            g.arc(ex - 4.2, ey - 5.2, 3.8, 0, Math.PI * 2);
+            g.arc(ex + 4.5, ey + 4.8, 2.0, 0, Math.PI * 2);
             g.fill();
           }
         });
 
-        // 精致小鼻子微影
-        g.fillStyle = 'rgba(218, 150, 128, 0.45)';
+        // 精巧小鼻子高光微影
+        g.fillStyle = 'rgba(215, 142, 122, 0.52)';
         g.beginPath();
-        g.arc(cx, cy + 20, 3.5, 0, Math.PI * 2);
+        g.arc(cx, cy + 10, 2.0, 0, Math.PI * 2);
         g.fill();
 
-        // 嘴巴
+        // 精致小嘴（精准 cy + 23px）
         if (mode === 'kiss') {
-          // 可爱微嘟亲亲小嘴
-          g.fillStyle = '#ff6b92';
+          g.fillStyle = '#ff638c';
           g.beginPath();
-          g.ellipse(cx, cy + 46, 11, 8.5, 0, 0, Math.PI * 2);
+          g.ellipse(cx, cy + 23, 6.8, 5.2, 0, 0, Math.PI * 2);
           g.fill();
-          g.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          g.fillStyle = 'rgba(255, 255, 255, 0.65)';
           g.beginPath();
-          g.ellipse(cx - 3, cy + 43, 3.5, 2.2, 0, 0, Math.PI * 2);
+          g.ellipse(cx - 2, cy + 21.5, 2.2, 1.3, 0, 0, Math.PI * 2);
           g.fill();
         } else if (mode === 'happy') {
-          g.fillStyle = '#ff7092';
+          g.fillStyle = '#ff6e90';
           g.beginPath();
-          g.arc(cx, cy + 40, 16, 0.08 * Math.PI, 0.92 * Math.PI);
+          g.arc(cx, cy + 20, 9.5, 0.08 * Math.PI, 0.92 * Math.PI);
           g.closePath();
           g.fill();
-          g.fillStyle = '#ffadc0';
+          g.fillStyle = '#ffb3c4';
           g.beginPath();
-          g.arc(cx, cy + 49, 8, Math.PI, Math.PI * 2);
+          g.arc(cx, cy + 25.5, 4.8, Math.PI, Math.PI * 2);
           g.fill();
         } else {
-          g.strokeStyle = '#c86a72';
-          g.lineWidth = 5;
+          g.strokeStyle = '#c96670';
+          g.lineWidth = 3.0;
           g.lineCap = 'round';
           g.beginPath();
-          g.arc(cx, cy + 36, 13, 0.18 * Math.PI, 0.82 * Math.PI);
+          g.arc(cx, cy + 18, 7.5, 0.18 * Math.PI, 0.82 * Math.PI);
           g.stroke();
         }
 
@@ -1124,7 +1130,9 @@
         const faceTexKiss = makeFaceTexture('kiss', isHexin);
         const headFaceMat = new THREE.MeshStandardMaterial({
           map: faceTexNormal,
-          roughness: 0.48,
+          emissive: 0x2e1f19,
+          emissiveIntensity: 0.35,
+          roughness: 0.45,
           metalness: 0.02
         });
 
@@ -1151,100 +1159,84 @@
         const rightLeg = makeLeg(0.115);
         bodyPivot.add(leftLeg, rightLeg);
 
-        // === 圆润软萌光之子内搭身体 + 标志性《光·遇》飘逸星光斗篷 ===
-        const tunicMat = new THREE.MeshStandardMaterial({
-          color: isHexin ? 0x263452 : 0x3a2e4a,
-          roughness: 0.72
+        // === 干净利落的帅气男生冬日情侣穿搭（彻底去掉像裙子的斗篷，杜绝穿模） ===
+        const jacketMat = new THREE.MeshStandardMaterial({
+          color: isHexin ? 0x1e355e : 0x5c85b8, // 何昕：深藏蓝呢子大衣 / 你：清爽雾霾蓝冬日夹克
+          roughness: 0.62,
+          metalness: 0.06
         });
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.21, 0.50, 18), tunicMat);
-        torso.position.y = 0.65;
+        const sweaterMat = new THREE.MeshStandardMaterial({
+          color: isHexin ? 0xf5f0e6 : 0xffffff, // 温暖白/米白高领毛衣
+          roughness: 0.78
+        });
+        const trimGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xffd166,
+          metalness: 0.75,
+          roughness: 0.25
+        });
+
+        // 修身利落的男生躯干（半径仅 0.17，绝不臃肿不穿模）
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.175, 0.50, 20), jacketMat);
+        torso.scale.set(1.06, 1.0, 0.82);
+        torso.position.y = 0.68;
         bodyPivot.add(torso);
 
-        // 光遇风飘逸渐变发光斗篷（可随跑动/转圈优雅扬起！）
-        const capeGroup = new THREE.Group();
-        capeGroup.position.set(0, 0.91, 0);
-        bodyPivot.add(capeGroup);
-
-        const capeColor = isHexin ? 0x2b6cb0 : 0xe85d88;
-        const capeEmissive = isHexin ? 0x0d2b52 : 0x5c1430;
-        const capeMat = new THREE.MeshStandardMaterial({
-          color: capeColor,
-          emissive: capeEmissive,
-          emissiveIntensity: 0.55,
-          roughness: 0.42,
-          metalness: 0.12,
-          side: THREE.DoubleSide
+        // 圆润双肩衔接
+        [-1, 1].forEach((side) => {
+          const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 12), jacketMat);
+          shoulderCap.position.set(side * 0.175, 0.88, 0);
+          bodyPivot.add(shoulderCap);
         });
 
-        // 斗篷主体（优雅开口钟形披风，正面留出 V 形开口露出内搭与抱抱手臂）
-        const capeBody = new THREE.Mesh(
-          new THREE.ConeGeometry(0.42, 0.62, 28, 1, true, Math.PI * 0.22, Math.PI * 1.56),
-          capeMat
-        );
-        capeBody.position.y = -0.30;
-        capeBody.rotation.y = Math.PI; // 开口朝前 (+Z)
-        capeGroup.add(capeBody);
+        // 露出一点帅气的白色高领毛衣前襟 & 领口
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.11, 0.08, 16), sweaterMat);
+        collar.position.y = 0.94;
+        bodyPivot.add(collar);
 
-        // 斗篷底部发光暖金镶边（精准贴合开口钟形斗篷底边）
-        const trimMat = new THREE.MeshStandardMaterial({
-          color: 0xffe49e,
-          emissive: 0xffc857,
-          emissiveIntensity: 0.95,
-          roughness: 0.25,
-          metalness: 0.5
-        });
-        const capeTrim = new THREE.Mesh(
-          new THREE.TorusGeometry(0.415, 0.016, 8, 32, Math.PI * 1.56),
-          trimMat
-        );
-        capeTrim.rotation.x = Math.PI / 2;
-        capeTrim.rotation.z = -Math.PI * 0.28;
-        capeTrim.position.y = -0.60;
-        capeGroup.add(capeTrim);
+        const frontPlacket = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.42, 0.04), sweaterMat);
+        frontPlacket.position.set(0, 0.69, 0.132);
+        bodyPivot.add(frontPlacket);
 
-        // 斗篷背后的光遇标志性发光星翼徽章（3颗竖排发光小菱星）
-        const starGemMat = new THREE.MeshBasicMaterial({ color: 0xfff7d6 });
+        // 精致金属拉链/纽扣细节
         for (let i = 0; i < 3; i++) {
-          const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.036 - i * 0.005, 0), starGemMat);
-          gem.scale.set(0.75, 1.35, 0.45);
-          gem.position.set(0, -0.18 - i * 0.12, -0.22 - i * 0.055);
-          capeGroup.add(gem);
+          const btn = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 10), trimGoldMat);
+          btn.position.set(0.055, 0.80 - i * 0.12, 0.145);
+          bodyPivot.add(btn);
         }
 
-        // === 蓬松软萌 3D 围巾 ===
-        const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.064, 14, 26), scarfMat);
+        // 干净利落的男生围巾（深红/焦糖色，贴合脖颈不臃肿）
+        const boyScarfMat = new THREE.MeshStandardMaterial({
+          color: isHexin ? 0xc92a42 : 0xd98a4e,
+          roughness: 0.75
+        });
+        const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.042, 12, 24), boyScarfMat);
         scarfRing.rotation.x = Math.PI / 2;
         scarfRing.position.y = 0.93;
         bodyPivot.add(scarfRing);
 
         const scarfTail = new THREE.Group();
-        scarfTail.position.set(isHexin ? -0.14 : 0.14, 0.87, 0.16);
-        const tailBody = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.24, 0.04), scarfMat);
-        tailBody.position.y = -0.11;
-        const tailStripe = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.042, 0.043), scarfAccentMat);
-        tailStripe.position.y = -0.18;
-        scarfTail.add(tailBody, tailStripe);
-        scarfTail.rotation.z = isHexin ? 0.22 : -0.22;
-        scarfTail.rotation.x = -0.22;
+        scarfTail.position.set(isHexin ? -0.10 : 0.10, 0.88, 0.13);
+        const tailBody = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.22, 0.028), boyScarfMat);
+        tailBody.position.y = -0.10;
+        scarfTail.add(tailBody);
+        scarfTail.rotation.z = isHexin ? 0.14 : -0.14;
         bodyPivot.add(scarfTail);
 
-        // === 圆润胖乎乎小手臂 + 毛绒袖口 + 小手套 ===
+        // 保留一个空 capeGroup 占位以兼容动画脚本（不再渲染蓬蓬裙）
+        const capeGroup = new THREE.Group();
+        bodyPivot.add(capeGroup);
+
+        // === 修长利落的男生双臂 + 温暖手套 ===
         const makeArm = (side) => {
           const shoulder = new THREE.Group();
-          shoulder.position.set(side * 0.24, 0.85, 0.02);
+          shoulder.position.set(side * 0.215, 0.87, 0);
 
-          const sleeve = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 14), coatMat);
-          sleeve.scale.set(0.88, 1.85, 0.88);
-          sleeve.position.y = -0.14;
-          shoulder.add(sleeve);
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.048, 0.34, 14), jacketMat);
+          arm.position.y = -0.16;
+          shoulder.add(arm);
 
-          const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.022, 10, 16), furMat);
-          cuff.rotation.x = Math.PI / 2;
-          cuff.position.y = -0.26;
-          shoulder.add(cuff);
-
-          const hand = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 14), gloveMat);
-          hand.position.y = -0.32;
+          const hand = new THREE.Mesh(new THREE.SphereGeometry(0.054, 12, 12), skinMat);
+          hand.position.y = -0.34;
           shoulder.add(hand);
           return shoulder;
         };
@@ -1252,144 +1244,116 @@
         const rightArm = makeArm(1);
         bodyPivot.add(leftArm, rightArm);
 
-        // === 黏土人比例圆润萌系大头 ===
+        // === 精致少年大头（精准半径 0.30，比例帅气自然） ===
         const headGroup = new THREE.Group();
-        headGroup.position.set(0, 0.96, 0);
+        headGroup.position.set(0, 0.97, 0);
         bodyPivot.add(headGroup);
 
-        // 旋转球体让纹理中心 (u=0.5) 精准对准正面 +Z
-        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), headFaceMat);
-        headMesh.scale.set(1.04, 0.96, 1.0);
+        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.30, 32, 24), headFaceMat);
+        headMesh.scale.set(1.02, 0.97, 0.98);
         headMesh.rotation.y = -Math.PI / 2;
-        headMesh.position.y = 0.29;
+        headMesh.position.y = 0.26;
         headGroup.add(headMesh);
 
         // 立体小耳朵
-        const earGeo = new THREE.SphereGeometry(0.062, 12, 12);
+        const earGeo = new THREE.SphereGeometry(0.052, 12, 12);
         const earL = new THREE.Mesh(earGeo, skinMat);
-        earL.position.set(-0.33, 0.27, -0.01);
+        earL.position.set(-0.29, 0.24, -0.01);
         const earR = new THREE.Mesh(earGeo, skinMat);
-        earR.position.set(0.33, 0.27, -0.01);
+        earR.position.set(0.29, 0.24, -0.01);
         headGroup.add(earL, earR);
 
-        // === 立体蓬松男生短发雕塑（圆润球瓣层次，360° 都好看！） ===
+        // === 利落帅气男生短发（完整露出眉眼和整张脸！） ===
         const hairGroup = new THREE.Group();
-        hairGroup.position.y = 0.29;
+        hairGroup.position.y = 0.26;
         headGroup.add(hairGroup);
 
-        // 后脑勺与头顶蓬松包裹
         const hairCap = new THREE.Mesh(
-          new THREE.SphereGeometry(0.362, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.64),
+          new THREE.SphereGeometry(0.316, 28, 22, 0, Math.PI * 2, 0, Math.PI * 0.54),
           hairMat
         );
-        hairCap.scale.set(1.05, 0.99, 1.04);
-        hairCap.rotation.x = -0.26;
-        hairCap.position.set(0, 0.025, -0.025);
+        hairCap.scale.set(1.03, 0.98, 1.03);
+        hairCap.rotation.x = -0.46;
+        hairCap.position.set(0, 0.03, -0.042);
         hairGroup.add(hairCap);
 
-        // 后颈蓬松短发尾
-        const hairBackLow = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), hairMat);
-        hairBackLow.scale.set(1.02, 0.72, 0.85);
-        hairBackLow.position.set(0, -0.08, -0.09);
+        const hairBackLow = new THREE.Mesh(new THREE.SphereGeometry(0.275, 20, 16), hairMat);
+        hairBackLow.scale.set(1.0, 0.72, 0.80);
+        hairBackLow.position.set(0, -0.06, -0.10);
         hairGroup.add(hairBackLow);
 
-        // 两侧自然贴脸鬓角
         [-1, 1].forEach((side) => {
-          const sideburn = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), hairMat);
-          sideburn.scale.set(0.62, 1.65, 0.85);
-          sideburn.position.set(side * 0.31, -0.02, 0.09);
-          sideburn.rotation.z = side * 0.14;
+          const sideburn = new THREE.Mesh(new THREE.SphereGeometry(0.072, 14, 12), hairMat);
+          sideburn.scale.set(0.52, 1.35, 0.70);
+          sideburn.position.set(side * 0.28, -0.01, 0.02);
+          sideburn.rotation.z = side * 0.12;
           hairGroup.add(sideburn);
         });
 
-        // 柔和层次感圆润前刘海（用扁椭圆球瓣自然贴合额头，绝不生硬！）
         const bangSpecs = isHexin
           ? [
-              { x: -0.22, y: 0.16, z: 0.25, rx: 0.25, rz: 0.32, sx: 0.11, sy: 0.15 },
-              { x: -0.10, y: 0.19, z: 0.30, rx: 0.22, rz: 0.14, sx: 0.12, sy: 0.16 },
-              { x: 0.04,  y: 0.20, z: 0.31, rx: 0.20, rz: -0.10, sx: 0.12, sy: 0.15 },
-              { x: 0.17,  y: 0.17, z: 0.27, rx: 0.24, rz: -0.28, sx: 0.11, sy: 0.15 }
+              { x: -0.17, y: 0.19, z: 0.19, rx: 0.30, rz: 0.34, sx: 0.082, sy: 0.098 },
+              { x: -0.06, y: 0.22, z: 0.23, rx: 0.26, rz: 0.14, sx: 0.088, sy: 0.10 },
+              { x: 0.05,  y: 0.22, z: 0.23, rx: 0.24, rz: -0.12, sx: 0.088, sy: 0.098 },
+              { x: 0.16,  y: 0.19, z: 0.19, rx: 0.28, rz: -0.32, sx: 0.082, sy: 0.098 }
             ]
           : [
-              { x: -0.21, y: 0.17, z: 0.26, rx: 0.24, rz: 0.28, sx: 0.115, sy: 0.15 },
-              { x: -0.07, y: 0.20, z: 0.305, rx: 0.20, rz: 0.08, sx: 0.12, sy: 0.155 },
-              { x: 0.07,  y: 0.20, z: 0.305, rx: 0.20, rz: -0.08, sx: 0.12, sy: 0.155 },
-              { x: 0.21,  y: 0.17, z: 0.26, rx: 0.24, rz: -0.28, sx: 0.115, sy: 0.15 }
+              { x: -0.16, y: 0.19, z: 0.20, rx: 0.28, rz: 0.30, sx: 0.084, sy: 0.098 },
+              { x: -0.05, y: 0.22, z: 0.235, rx: 0.24, rz: 0.08, sx: 0.088, sy: 0.10 },
+              { x: 0.05,  y: 0.22, z: 0.235, rx: 0.24, rz: -0.08, sx: 0.088, sy: 0.10 },
+              { x: 0.16,  y: 0.19, z: 0.20, rx: 0.28, rz: -0.30, sx: 0.084, sy: 0.098 }
             ];
         bangSpecs.forEach((b) => {
           const lock = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 12), hairMat);
-          lock.scale.set(b.sx, b.sy, 0.075);
+          lock.scale.set(b.sx, b.sy, 0.052);
           lock.position.set(b.x, b.y, b.z);
           lock.rotation.set(b.rx, 0, b.rz);
           hairGroup.add(lock);
         });
 
-        // 头顶小呆毛（增加手办可爱灵动感）
-        const ahoge = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.022, 8, 16, Math.PI * 1.1), hairMat);
-        ahoge.position.set(isHexin ? 0.04 : -0.04, 0.38, 0.02);
-        ahoge.rotation.z = isHexin ? -0.4 : 0.4;
-        hairGroup.add(ahoge);
-
-        // === 圣诞头饰：何昕戴精致弯垂圣诞帽 / 你戴可爱3D麋鹿角发箍 ===
+        // 小巧帅气的圣诞配饰（何昕戴小巧圣诞帽，你戴清爽针织毛线帽带毛球，两个都是纯男生！）
         if (isHexin) {
           const hatGroup = new THREE.Group();
-          hatGroup.position.set(0, 0.56, -0.02);
+          hatGroup.position.set(0, 0.50, -0.03);
           hatGroup.rotation.z = -0.18;
-          hatGroup.rotation.x = -0.08;
+          hatGroup.rotation.x = -0.12;
 
-          const brim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.062, 14, 28), furMat);
+          const brim = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.048, 12, 24), furMat);
           brim.rotation.x = Math.PI / 2;
           hatGroup.add(brim);
 
-          const hatMat = new THREE.MeshStandardMaterial({ color: 0xde2a4b, roughness: 0.65 });
-          const hatBase = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.38, 22), hatMat);
-          hatBase.position.y = 0.18;
+          const hatMat = new THREE.MeshStandardMaterial({ color: 0xc92542, roughness: 0.68 });
+          const hatBase = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.34, 20), hatMat);
+          hatBase.position.y = 0.16;
           hatGroup.add(hatBase);
 
-          const hatTip = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.26, 16), hatMat);
-          hatTip.position.set(-0.08, 0.36, 0);
-          hatTip.rotation.z = 0.95;
-          hatGroup.add(hatTip);
-
-          const pom = new THREE.Mesh(new THREE.SphereGeometry(0.078, 16, 16), furMat);
-          pom.position.set(-0.20, 0.34, 0);
+          const pom = new THREE.Mesh(new THREE.SphereGeometry(0.062, 14, 14), furMat);
+          pom.position.set(0, 0.34, 0);
           hatGroup.add(pom);
           headGroup.add(hatGroup);
         } else {
-          const antlerGroup = new THREE.Group();
-          antlerGroup.position.set(0, 0.54, 0.01);
+          // 帅气男生冬日暖灰蓝针织毛线帽
+          const beanieGroup = new THREE.Group();
+          beanieGroup.position.set(0, 0.44, -0.03);
+          beanieGroup.rotation.x = -0.22;
 
-          const band = new THREE.Mesh(
-            new THREE.TorusGeometry(0.32, 0.028, 12, 28, Math.PI),
-            new THREE.MeshStandardMaterial({ color: 0xff4572, roughness: 0.42 })
+          const beanieMat = new THREE.MeshStandardMaterial({ color: 0x3b5c8c, roughness: 0.85 });
+          const dome = new THREE.Mesh(
+            new THREE.SphereGeometry(0.26, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
+            beanieMat
           );
-          band.position.y = -0.19;
-          antlerGroup.add(band);
+          dome.position.y = -0.03;
+          beanieGroup.add(dome);
 
-          const antlerMat = new THREE.MeshStandardMaterial({ color: 0xa66238, roughness: 0.68 });
-          [-1, 1].forEach((side) => {
-            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.036, 0.30, 12), antlerMat);
-            stem.position.set(side * 0.17, 0.17, 0);
-            stem.rotation.z = -side * 0.32;
-            antlerGroup.add(stem);
+          const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.042, 12, 24), furMat);
+          cuff.rotation.x = Math.PI / 2;
+          cuff.position.y = -0.02;
+          beanieGroup.add(cuff);
 
-            const tipBall = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), antlerMat);
-            tipBall.position.set(side * 0.22, 0.31, 0);
-            antlerGroup.add(tipBall);
-
-            const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.14, 10), antlerMat);
-            prong.position.set(side * 0.14, 0.23, 0);
-            prong.rotation.z = side * 0.58;
-            antlerGroup.add(prong);
-          });
-
-          const bell = new THREE.Mesh(
-            new THREE.SphereGeometry(0.048, 14, 14),
-            new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.85, roughness: 0.18 })
-          );
-          bell.position.set(0, 0.11, 0.06);
-          antlerGroup.add(bell);
-          headGroup.add(antlerGroup);
+          const pom = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 14), furMat);
+          pom.position.set(0, 0.24, 0);
+          beanieGroup.add(pom);
+          headGroup.add(beanieGroup);
         }
 
         let currentFaceMode = 'normal';
@@ -1514,100 +1478,91 @@
           boyHexin.leftArm.rotation.x = -Math.sin(ct * 15 + 1.0) * 0.65;
           boyHexin.rightArm.rotation.x = Math.sin(ct * 15 + 1.0) * 0.65;
         } else if (ct < 5.0) {
-          // 阶段2：树前面对面开心蹦跳 & 张开双臂求抱抱
+          // 阶段2：树前微微朝向镜头开心蹦跳挥手（清晰展示两张帅气正脸！）
           const p = (ct - 3.6) / 1.4;
-          const halfDist = 0.66 - p * 0.14;
+          const halfDist = 0.72 - p * 0.12;
 
           boyHexin.root.position.set(-halfDist, 0, orbitR);
-          boyHexin.root.rotation.y = Math.PI / 2;
-          boyHexin.bodyPivot.position.y = Math.abs(Math.sin(p * Math.PI * 2.0)) * 0.44;
-          boyHexin.capeGroup.rotation.x = -0.18;
-          boyHexin.leftArm.rotation.set(-2.2, 0, 0.4);
-          boyHexin.rightArm.rotation.set(-2.2, 0, -0.4);
+          boyHexin.root.rotation.y = 0.42; // 微微面向镜头
+          boyHexin.bodyPivot.position.y = Math.abs(Math.sin(p * Math.PI * 2.0)) * 0.40;
+          boyHexin.leftArm.rotation.set(-2.1, 0, 0.35);
+          boyHexin.rightArm.rotation.set(-2.1, 0, -0.35);
           boyHexin.setFace('happy');
 
           boyMe.root.position.set(halfDist, 0, orbitR);
-          boyMe.root.rotation.y = -Math.PI / 2;
-          boyMe.bodyPivot.position.y = Math.abs(Math.sin(p * Math.PI * 2.0 + 0.35)) * 0.48;
-          boyMe.capeGroup.rotation.x = -0.20;
-          boyMe.leftArm.rotation.set(-2.3, 0, 0.42);
-          boyMe.rightArm.rotation.set(-2.3, 0, -0.42);
+          boyMe.root.rotation.y = -0.42; // 微微面向镜头
+          boyMe.bodyPivot.position.y = Math.abs(Math.sin(p * Math.PI * 2.0 + 0.35)) * 0.44;
+          boyMe.leftArm.rotation.set(-2.2, 0, 0.38);
+          boyMe.rightArm.rotation.set(-2.2, 0, -0.38);
           boyMe.setFace('happy');
         } else if (ct < 8.4) {
-          // 阶段3：高甜拥抱 + 踮脚低头亲亲！
+          // 阶段3：零穿模高甜拥抱 + 踮脚低头亲亲！
           const p = (ct - 5.0) / 3.4;
           const ap = p < 0.22 ? p / 0.22 : (p > 0.85 ? (1 - p) / 0.15 : 1.0);
           const s = ap * ap * (3 - 2 * ap);
 
-          const halfDist = 0.52 * (1 - s) + 0.335 * s;
+          // 精确中心半距 0.335 (总距 0.67 > 两头半径和 0.64)，嘴唇轻贴、绝不穿模！
+          const halfDist = 0.60 * (1 - s) + 0.335 * s;
 
           boyHexin.root.position.set(-halfDist, 0, orbitR);
-          boyHexin.root.rotation.y = Math.PI / 2;
-          boyHexin.bodyPivot.rotation.x = s * 0.12;
-          boyHexin.headGroup.rotation.x = s * 0.22; // 温柔低头
-          boyHexin.leftArm.rotation.set(-1.25 * s, 0, 0.32 * s);
-          boyHexin.rightArm.rotation.set(-1.25 * s, 0, -0.32 * s);
+          boyHexin.root.rotation.y = Math.PI / 2 - 0.12;
+          boyHexin.bodyPivot.rotation.x = s * 0.06;
+          boyHexin.headGroup.rotation.x = s * 0.16;
+          boyHexin.leftArm.rotation.set(-1.05 * s, 0, 0.45 * s);
+          boyHexin.rightArm.rotation.set(-1.05 * s, 0, -0.45 * s);
           boyHexin.setFace(s > 0.35 ? 'kiss' : 'happy');
 
           boyMe.root.position.set(halfDist, 0, orbitR);
-          boyMe.root.rotation.y = -Math.PI / 2;
-          boyMe.bodyPivot.position.y = s * 0.10;   // 微微踮脚
-          boyMe.bodyPivot.rotation.x = s * 0.10;
-          boyMe.headGroup.rotation.x = -s * 0.16;  // 仰头亲亲
-          boyMe.leftArm.rotation.set(-1.55 * s, 0, 0.26 * s);
-          boyMe.rightArm.rotation.set(-1.55 * s, 0, -0.26 * s);
+          boyMe.root.rotation.y = -Math.PI / 2 + 0.12;
+          boyMe.bodyPivot.position.y = s * 0.08;
+          boyMe.bodyPivot.rotation.x = s * 0.05;
+          boyMe.headGroup.rotation.x = -s * 0.12;
+          boyMe.leftArm.rotation.set(-1.35 * s, 0, 0.42 * s);
+          boyMe.rightArm.rotation.set(-1.35 * s, 0, -0.42 * s);
           boyMe.setFace(s > 0.35 ? 'kiss' : 'happy');
 
           heartActive = s;
           labelActive = s;
           labelText = 'mua~ ♥';
         } else if (ct < 13.4) {
-          // 阶段4：【高光名场面】何昕把你一把抱起来（抱高高）原地转两圈！
+          // 阶段4：【零穿模高光名场面】何昕把你一把抱起来（抱高高）原地转两圈！
           const p = (ct - 8.4) / 5.0;
-          // 抬起(0~0.18) -> 抱着开心转两整圈(0.18~0.84) -> 温柔放下(0.84~1.0)
           const lift = p < 0.18 ? p / 0.18 : (p > 0.84 ? (1 - p) / 0.16 : 1.0);
           const smoothLift = lift * lift * (3 - 2 * lift);
 
           const spinPhase = Math.max(0, Math.min(1, (p - 0.14) / 0.74));
           const smoothSpin = spinPhase * spinPhase * (3 - 2 * spinPhase);
-          const spinAngle = smoothSpin * Math.PI * 4.0; // 原地抱着转整整两圈！
+          const spinAngle = smoothSpin * Math.PI * 4.0;
 
-          const pairGap = 0.36;
-          // 以 (0, 0, orbitR) 为中心一起旋转，何昕稳稳站地，你被抱离地面悬空转圈！
-          const hxX = -Math.cos(spinAngle) * (pairGap * 0.35);
-          const hxZ = orbitR - Math.sin(spinAngle) * (pairGap * 0.35);
-          const meX = Math.cos(spinAngle) * (pairGap * 0.72);
-          const meZ = orbitR + Math.sin(spinAngle) * (pairGap * 0.72);
+          // 精确零穿模间距 0.56，你稳稳悬在何昕怀抱上方，头和身体零穿透！
+          const hxX = -Math.cos(spinAngle) * 0.18;
+          const hxZ = orbitR - Math.sin(spinAngle) * 0.18;
+          const meX = Math.cos(spinAngle) * 0.38;
+          const meZ = orbitR + Math.sin(spinAngle) * 0.38;
 
           boyHexin.root.position.set(hxX, 0, hxZ);
           boyHexin.root.rotation.y = Math.PI / 2 - spinAngle;
-          boyHexin.bodyPivot.rotation.x = -0.08 * smoothLift; // 稳稳后仰托举
-          boyHexin.headGroup.rotation.x = -0.18 * smoothLift; // 抬头温柔看着怀里的你
-          boyHexin.leftArm.rotation.set(-1.65 * smoothLift, 0, 0.25 * smoothLift);
-          boyHexin.rightArm.rotation.set(-1.65 * smoothLift, 0, -0.25 * smoothLift);
-          boyHexin.capeGroup.rotation.x = -0.22 * smoothLift;
-          boyHexin.capeGroup.scale.set(1 + 0.18 * smoothLift, 1, 1 + 0.18 * smoothLift);
+          boyHexin.bodyPivot.rotation.x = -0.06 * smoothLift;
+          boyHexin.headGroup.rotation.x = -0.22 * smoothLift;
+          boyHexin.leftArm.rotation.set(-1.55 * smoothLift, 0, 0.36 * smoothLift);
+          boyHexin.rightArm.rotation.set(-1.55 * smoothLift, 0, -0.36 * smoothLift);
           boyHexin.setFace('happy');
 
-          // 你整个人被抱离地面（抱高高），双腿在空中开心晃动，双手环住何昕脖子！
-          boyMe.root.position.set(meX, smoothLift * 0.58 + Math.sin(t * 9) * 0.04 * smoothLift, meZ);
+          boyMe.root.position.set(meX, smoothLift * 0.62 + Math.sin(t * 9) * 0.04 * smoothLift, meZ);
           boyMe.root.rotation.y = -Math.PI / 2 - spinAngle;
           boyMe.footShadow.visible = smoothLift < 0.25;
-          boyMe.bodyPivot.rotation.x = 0.12 * smoothLift;
-          boyMe.headGroup.rotation.x = 0.18 * smoothLift;
-          boyMe.leftArm.rotation.set(-1.25 * smoothLift, 0, 0.28 * smoothLift);
-          boyMe.rightArm.rotation.set(-1.25 * smoothLift, 0, -0.28 * smoothLift);
-          // 空中开心地蹬小腿
-          boyMe.leftLeg.rotation.x = (0.55 + Math.sin(t * 14) * 0.32) * smoothLift;
-          boyMe.rightLeg.rotation.x = (0.55 - Math.sin(t * 14) * 0.32) * smoothLift;
-          boyMe.capeGroup.rotation.x = -0.36 * smoothLift;
-          boyMe.capeGroup.scale.set(1 + 0.22 * smoothLift, 1, 1 + 0.22 * smoothLift);
+          boyMe.bodyPivot.rotation.x = 0.08 * smoothLift;
+          boyMe.headGroup.rotation.x = 0.16 * smoothLift;
+          boyMe.leftArm.rotation.set(-1.15 * smoothLift, 0, 0.42 * smoothLift);
+          boyMe.rightArm.rotation.set(-1.15 * smoothLift, 0, -0.42 * smoothLift);
+          boyMe.leftLeg.rotation.x = (0.45 + Math.sin(t * 14) * 0.28) * smoothLift;
+          boyMe.rightLeg.rotation.x = (0.45 - Math.sin(t * 14) * 0.28) * smoothLift;
           boyMe.setFace('happy');
 
           heartActive = smoothLift;
-          heartY = 2.75;
+          heartY = 2.85;
           labelActive = smoothLift;
-          labelHeight = 3.22;
+          labelHeight = 3.30;
           labelText = '抱高高~ ✨';
         } else {
           // 阶段5：温柔放下后开心蹦一下，准备继续绕树追逐
